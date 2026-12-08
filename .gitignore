@@ -36,3 +36,5 @@ web/.env*.local
 Thumbs.db
 .idea/
 .vscode/
+.neon
+node_modules/
