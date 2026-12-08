@@ -1,0 +1,15 @@
+{
+  "n_rows": 7043,
+  "churn_rate": 0.2653698707936959,
+  "churn_by_contract": {
+    "Month-to-month": 0.427,
+    "One year": 0.113,
+    "Two year": 0.028
+  },
+  "churn_by_payment": {
+    "Bank transfer (automatic)": 0.167,
+    "Credit card (automatic)": 0.152,
+    "Electronic check": 0.453,
+    "Mailed check": 0.191
+  }
+}

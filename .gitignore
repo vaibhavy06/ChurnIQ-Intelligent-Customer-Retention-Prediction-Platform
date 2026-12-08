@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Data & artifacts (raw dataset may be large; keep processed artifacts optional)
+data/raw/*.csv
+data/processed/*.parquet
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+artifacts/models/*.joblib
+artifacts/models/*.pkl
+mlruns/
+mlartifacts/
+mlflow.db
+*.db
+reports/*.html
+
+# Environment & secrets
+.env
+*.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

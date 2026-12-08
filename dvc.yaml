@@ -1,0 +1,18 @@
+stages:
+  prepare:
+    cmd: python -m src.data.pipeline
+    deps:
+      - src/data/ingestion.py
+      - src/data/validation.py
+      - src/data/preprocessing.py
+    outs:
+      - data/processed/telco_clean.csv
+
+  train:
+    cmd: python -m src.models.train --models all --n-trials 20
+    deps:
+      - data/processed/telco_clean.csv
+      - src/models/train.py
+    outs:
+      - artifacts/models
+      - reports/model_comparison.csv

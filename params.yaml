@@ -1,0 +1,13 @@
+split:
+  test_size: 0.2
+  val_size: 0.15
+  random_state: 42
+imbalance:
+  methods: [class_weight, scale_pos_weight]
+threshold:
+  metric: f1
+  min_recall: 0.6
+promotion:
+  min_roc_auc: 0.8
+  min_pr_auc: 0.6
+  max_brier: 0.25

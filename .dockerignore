@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+mlruns/
+mlartifacts/
+artifacts/models/*.joblib
+data/raw/*.csv
+data/processed/*.csv
+reports/eda/
+*.db
+.env
+.pytest_cache/
+.ruff_cache/

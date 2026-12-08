@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint (ruff)
+        run: ruff check src api dashboard database tests
+
+      - name: Format check
+        run: ruff format --check src api dashboard database tests || true
+
+      - name: Unit tests
+        run: pytest tests/unit -q
+
+      - name: API tests
+        run: pytest tests/api -q
+
+      - name: Integration tests
+        run: pytest tests/integration -q
+
+      - name: Build Docker image
+        run: docker build -t churniq:ci .
+
+      - name: Verify API startup
+        run: |
+          docker run -d --name churniq-test -p 8000:8000 churniq:ci
+          sleep 15
+          curl -fsS http://localhost:8000/health || curl -fsS http://localhost:8000/docs
+          docker stop churniq-test

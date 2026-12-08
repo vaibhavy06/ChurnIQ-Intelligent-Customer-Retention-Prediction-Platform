@@ -1,0 +1,77 @@
+# ChurnIQ configuration
+project:
+  name: "ChurnIQ"
+  version: "0.1.0"
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  artifacts: "artifacts"
+  reports: "reports"
+  mlruns: "mlruns"
+
+# Dataset
+# The IBM Telco dataset is static and has no timestamps / treatment info.
+dataset:
+  name: "IBM Telco Customer Churn"
+  expected_rows: 7043
+  target_column: "Churn"
+  customer_id_column: "customerID"
+
+# Train/validation/test split (stratified)
+split:
+  test_size: 0.20
+  val_size: 0.15   # fraction of the remaining data after test split
+  random_state: 42
+
+# Imbalance handling: methods compared on validation data
+imbalance:
+  methods: ["class_weight", "scale_pos_weight", "smote"]
+  random_state: 42
+
+# Threshold optimisation happens on the validation set only
+threshold:
+  metric: "f1"        # f1 | precision_recall | cost
+  min_recall: 0.60
+
+# Business cost assumptions (configurable; NOT real business data)
+business:
+  cost_of_losing_customer: 500.0      # USD
+  cost_of_contact: 20.0               # USD per retention contact
+  cost_of_discount: 100.0             # USD expected discount cost
+  expected_retention_lift: 0.15       # assumed lift from intervention
+  gross_margin: 0.45                  # contribution margin assumption
+  discount_rate: 0.05                 # annual discount rate assumption
+  expected_remaining_lifetime_months: 24.0
+
+# CLV
+clv:
+  expected_remaining_lifetime_months: 24.0
+  gross_margin: 0.45
+  discount_rate: 0.05
+
+# Monitoring alert thresholds
+monitoring:
+  drift_alert_threshold: 0.10         # PSI / feature drift score
+  missing_value_alert_threshold: 0.05
+  prediction_drift_threshold: 0.10
+  performance_drop_threshold: 0.05    # absolute drop in ROC-AUC
+
+# Model promotion rules (champion/challenger)
+promotion:
+  min_roc_auc: 0.80
+  min_pr_auc: 0.60
+  max_brier: 0.25
+  require_calibration: true
+
+# API
+api:
+  title: "ChurnIQ API"
+  version: "0.1.0"
+  admin_token_env: "CHURNIQ_ADMIN_TOKEN"
+  rate_limit_per_minute: 120
+
+# Database (SQLite by default for local dev; Postgres via DATABASE_URL)
+database:
+  default_url: "sqlite:///./churniq.db"
+  echo: false

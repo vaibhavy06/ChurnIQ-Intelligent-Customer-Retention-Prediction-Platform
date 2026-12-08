@@ -1,0 +1,12 @@
+{
+  "version": "20261208-200916",
+  "trained_at": "2026-12-08T20:09:25",
+  "models": {
+    "logistic_regression": "C:\\Users\\Vaibhav yadav\\CHURN predictor\\artifacts\\models\\logistic_regression__20261208-200916.joblib",
+    "decision_tree": "C:\\Users\\Vaibhav yadav\\CHURN predictor\\artifacts\\models\\decision_tree__20261208-185219.joblib",
+    "random_forest": "C:\\Users\\Vaibhav yadav\\CHURN predictor\\artifacts\\models\\random_forest__20261208-185219.joblib",
+    "xgboost": "C:\\Users\\Vaibhav yadav\\CHURN predictor\\artifacts\\models\\xgboost__20261208-185219.joblib",
+    "lightgbm": "C:\\Users\\Vaibhav yadav\\CHURN predictor\\artifacts\\models\\lightgbm__20261208-185219.joblib",
+    "catboost": "C:\\Users\\Vaibhav yadav\\CHURN predictor\\artifacts\\models\\catboost__20261208-185219.joblib"
+  }
+}
