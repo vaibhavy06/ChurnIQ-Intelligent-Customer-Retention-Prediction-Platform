@@ -83,6 +83,13 @@ pytest tests/integration -q
 ruff check src api dashboard database tests
 ```
 
+## Documentation
+
+- **[System Design](docs/SYSTEM_DESIGN.md)** — architecture, data flows,
+  API spec, DB schema, MLOps design, deployment, testing strategy
+- `PROJECT_STATUS.md` — phase tracking and verification status
+- `configs/config.yaml` — all tunable business/model/monitoring parameters
+
 ## Project layout
 
 See `PROJECT_STATUS.md` for phase tracking and known limitations.
