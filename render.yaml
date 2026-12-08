@@ -1,0 +1,47 @@
+# Render deployment blueprint for ChurnIQ.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Two web services:
+#   churniq-api       — FastAPI backend (Python runtime, $PORT aware)
+#   churniq-dashboard — Streamlit frontend
+# Database: Neon PostgreSQL (external) via DATABASE_URL.
+#
+# Setup: Render dashboard → New → Blueprint → connect this repo.
+# Set secret env vars in the Render dashboard (never commit real values):
+#   DATABASE_URL, CHURNIQ_ADMIN_TOKEN, CHURNIQ_CORS_ORIGINS, CHURNIQ_API_URL
+
+services:
+  - type: web
+    name: churniq-api
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false            # Neon connection string (set in dashboard)
+      - key: CHURNIQ_ADMIN_TOKEN
+        sync: false            # secret for /admin/* endpoints
+      - key: CHURNIQ_CORS_ORIGINS
+        sync: false            # e.g. https://churniq-dashboard.onrender.com
+      - key: ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+
+  - type: web
+    name: churniq-dashboard
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: CHURNIQ_API_URL
+        sync: false            # https://churniq-api.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.9"

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -26,6 +27,13 @@ async def lifespan(app: FastAPI):
         init_db()
     except Exception as exc:
         logger.warning("DB init skipped: %s", exc)
+    # Warm the model cache so the first request isn't slow.
+    try:
+        from api.dependencies import get_model
+        get_model()
+        logger.info("Model artifact loaded and cached")
+    except Exception as exc:
+        logger.warning("Model warmup failed (will retry per-request): %s", exc)
     yield
     logger.info("Shutting down ChurnIQ API")
 
@@ -37,11 +45,18 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# CORS: comma-separated allowlist via CHURNIQ_CORS_ORIGINS env var.
+# Defaults cover local dev only — never wildcard in production.
+_cors_origins = [o.strip() for o in os.environ.get(
+    "CHURNIQ_CORS_ORIGINS",
+    "http://localhost:3000,http://localhost:8501,http://127.0.0.1:8501",
+).split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # tighten for production deployments
+    allow_origins=_cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 

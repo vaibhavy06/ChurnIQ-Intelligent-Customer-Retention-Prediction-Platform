@@ -25,7 +25,12 @@ def get_engine(url: str | None = None):
     global _engine
     if _engine is None:
         url = url or get_config()["database"]["default_url"]
-        connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
+        connect_args: dict = {}
+        if url.startswith("sqlite"):
+            connect_args["check_same_thread"] = False
+        elif url.startswith("postgres") and "sslmode" not in url:
+            # Neon and most managed Postgres require SSL.
+            connect_args["sslmode"] = "require"
         _engine = create_engine(url, connect_args=connect_args,
                                 pool_pre_ping=True)
         logger.info("DB engine created for %s", url.split("@")[0])
