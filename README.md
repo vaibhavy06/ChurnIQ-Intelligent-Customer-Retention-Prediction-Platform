@@ -66,7 +66,26 @@ uvicorn api.main:app --reload          # http://localhost:8000/docs
 streamlit run dashboard/app.py         # http://localhost:8501
 ```
 
-## Docker
+## Cloud deployment (Render + Neon)
+
+The production target is **Render** (FastAPI + Streamlit) with **Neon
+PostgreSQL**. The dashboard is Streamlit — it cannot run on Vercel, so
+both services deploy to Render via the `render.yaml` Blueprint.
+
+Trained model artifacts are committed in `artifacts/models/` so Render
+serves predictions without retraining. Full steps:
+**[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**
+
+```bash
+# Render dashboard → New → Blueprint → connect repo → set env vars:
+#   DATABASE_URL (Neon), CHURNIQ_ADMIN_TOKEN, CHURNIQ_CORS_ORIGINS,
+#   CHURNIQ_API_URL (on dashboard service)
+```
+
+Expected URLs (examples):
+`churniq-dashboard.onrender.com` · `churniq-api.onrender.com/docs`
+
+## Docker (local)
 
 ```bash
 docker compose up --build
@@ -87,6 +106,9 @@ ruff check src api dashboard database tests
 
 - **[System Design](docs/SYSTEM_DESIGN.md)** — architecture, data flows,
   API spec, DB schema, MLOps design, deployment, testing strategy
+- **[Deployment Guide](docs/DEPLOYMENT.md)** — Render + Neon + Streamlit
+  step-by-step production deployment
+- `render.yaml` — Render Blueprint for API + dashboard services
 - `PROJECT_STATUS.md` — phase tracking and verification status
 - `configs/config.yaml` — all tunable business/model/monitoring parameters
 

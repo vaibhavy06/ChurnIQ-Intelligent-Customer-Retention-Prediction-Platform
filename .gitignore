@@ -13,8 +13,8 @@ data/raw/*.csv
 data/processed/*.parquet
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-artifacts/models/*.joblib
-artifacts/models/*.pkl
+# Model artifacts ARE committed so Render/CI can serve predictions without
+# retraining. Keep them small; regenerate via `python -m src.models.train`.
 mlruns/
 mlartifacts/
 mlflow.db
