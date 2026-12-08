@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from api.routes import admin, customers, health, monitoring, predict
+from api.routes import admin, analytics, customers, health, monitoring, predict
 from src.utils.config import get_config
 from src.utils.logging import get_logger, setup_logging
 
@@ -73,4 +73,5 @@ app.include_router(health.router)
 app.include_router(predict.router)
 app.include_router(customers.router)
 app.include_router(monitoring.router)
+app.include_router(analytics.router)
 app.include_router(admin.router)
